@@ -1,0 +1,6 @@
+.vercel
+node_modules
+*.log
+_*.png
+.DS_Store
+Thumbs.db

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I Am An AGGF Fellow — Spotlight Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="leaf">🌿</span>
+      <div>
+        <h1>AGGF Fellow Spotlight</h1>
+        <p>Africa Green Growth Fellowship · #IAmAnAGGFFellow</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== Control panel ===== -->
+    <section class="panel">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <label class="lbl">Upload your picture</label>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <div class="dz-inner">
+              <span class="dz-icon">📷</span>
+              <strong>Tap to choose a photo</strong>
+              <small>or drag &amp; drop · JPG / PNG</small>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <label class="lbl" for="nameInput">Type your name</label>
+          <input type="text" id="nameInput" class="text-input" placeholder="e.g. AMINA OKAFOR" maxlength="34" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <label class="lbl">#MyAGGFGoals <span class="muted-tag">(3 entries)</span></label>
+          <input type="text" id="goal1" class="text-input goal-line" placeholder="Goal 1 — e.g. SOLAR ENERGY STARTUP" autocomplete="off" />
+          <input type="text" id="goal2" class="text-input goal-line" placeholder="Goal 2 — e.g. WASTE-TO-WEALTH" autocomplete="off" />
+          <input type="text" id="goal3" class="text-input goal-line" placeholder="Goal 3 — e.g. MENTOR 100 YOUTH" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="step" id="adjustStep">
+        <span class="step-num">4</span>
+        <div class="step-body">
+          <label class="lbl">Adjust your photo</label>
+          <p class="hint">Drag the photo in the preview to reposition.</p>
+          <div class="slider-row">
+            <span>Zoom</span>
+            <input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1" />
+          </div>
+          <button class="ghost-btn" id="resetBtn">Reset position</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary-btn" id="downloadBtn" disabled>⬇ Download image</button>
+        <button class="primary-btn share" id="shareBtn">↗ Share</button>
+      </div>
+
+      <div class="social">
+        <p class="lbl small">Share to social</p>
+        <div class="social-row">
+          <button class="soc" data-net="whatsapp" title="WhatsApp">WhatsApp</button>
+          <button class="soc" data-net="twitter" title="X / Twitter">X</button>
+          <button class="soc" data-net="facebook" title="Facebook">Facebook</button>
+          <button class="soc" data-net="linkedin" title="LinkedIn">LinkedIn</button>
+        </div>
+        <p class="hint">Tip: <b>Download</b> first, then attach the saved image when the network opens.</p>
+      </div>
+    </section>
+
+    <!-- ===== Preview ===== -->
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="1842" height="2304"></canvas>
+        <div class="loading" id="loading">Loading template…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Built for AGGF participants · your photo never leaves your device</footer>
+
+  <script src="template-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
